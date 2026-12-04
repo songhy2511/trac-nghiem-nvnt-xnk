@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Trắc nghiệm Nghiệp vụ Ngoại thương &amp; XNK (8 Bộ Đề Chuẩn)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="btnHomeLogo" title="Về danh sách đề">
+        <div class="brand-badge">NVNT</div>
+        <div>
+          <div class="brand-title">Nghiệp vụ Ngoại thương &amp; XNK</div>
+          <div class="brand-sub">Mã HP: 0164124329 • 8 Bộ Đề Cố Định • 200 Câu</div>
+        </div>
+      </div>
+
+      <div class="auth-bar" id="authBar"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== MÀN HÌNH 1: DANH SÁCH 8 BỘ ĐỀ ==================== -->
+    <section id="viewHome" class="view active">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div>
+            <h1>Danh sách 8 Bộ Đề Luyện Thi</h1>
+            <p class="hero-desc">
+              Mỗi đề gồm <strong>40 câu</strong> phân bổ đầy đủ tất cả 6 chương. Hoàn thành đủ 8 đề để phủ trọn vẹn <strong>100% ngân hàng 200 câu hỏi</strong> ôn tập.
+            </p>
+          </div>
+          <div class="progress-summary">
+            <div class="stat-label">TIẾN ĐỘ HOÀN THÀNH</div>
+            <div class="stat-big"><span id="completedCount">0</span> / 8 ĐỀ</div>
+            <div class="progress-track">
+              <div class="progress-fill" id="overallProgressBar" style="width: 0%"></div>
+            </div>
+            <div class="stat-sub">Điểm TB các đề đã làm: <strong id="avgScoreText">--</strong></div>
+          </div>
+        </div>
+
+        <div class="chapter-pills">
+          <span class="pill">C1. Giao dịch TMQT (6 câu)</span>
+          <span class="pill">C2. Incoterms 2020 (10 câu)</span>
+          <span class="pill">C3. Hợp đồng TMQT (8 câu)</span>
+          <span class="pill">C4. Xuất nhập khẩu hàng hóa (10 câu)</span>
+          <span class="pill">C5. Hiệp định đầu tư QT (3 câu)</span>
+          <span class="pill">C6. Hình thức đầu tư QT (3 câu)</span>
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btnExportBackup">
+            ⬇ Xuất file sao lưu (.json)
+          </button>
+          <label class="btn btn-outline btn-sm" for="inputImportBackup">
+            ⬆ Khôi phục từ file
+          </label>
+          <input type="file" id="inputImportBackup" accept=".json" hidden />
+          <button type="button" class="btn btn-ghost-danger btn-sm" id="btnResetProgress">
+            Xóa dữ liệu trên máy
+          </button>
+        </div>
+      </div>
+
+      <!-- Lưới 8 bộ đề -->
+      <div class="exam-grid" id="examGrid"></div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 2: LÀM BÀI TRẮC NGHIỆM ==================== -->
+    <section id="viewQuiz" class="view">
+      <div class="quiz-header-bar">
+        <button type="button" class="btn btn-outline btn-sm" id="btnBackHomeFromQuiz">
+          ← Danh sách đề
+        </button>
+        <div class="quiz-meta">
+          <span class="quiz-badge" id="quizExamTitle">Đề số 1</span>
+          <span class="quiz-counter">Đã chọn: <strong id="answeredCount">0</strong>/40</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="btnSubmitTop">
+          ✓ Nộp bài
+        </button>
+      </div>
+
+      <div class="quiz-layout">
+        <!-- Cột câu hỏi chính -->
+        <div class="question-card">
+          <div class="q-top-tags">
+            <span class="q-index-tag" id="qIndexTag">Câu 1 / 40</span>
+            <span class="q-orig-tag" id="qOrigTag">Mã gốc #1</span>
+          </div>
+          <div class="q-chapter-tag" id="qChapterTag">Chương 1</div>
+
+          <!-- Khung hiển thị tình huống nếu câu hỏi thuộc nhóm tình huống -->
+          <div class="q-context-box" id="qContextBox" style="display:none"></div>
+
+          <h2 class="q-text" id="qText">Nội dung câu hỏi...</h2>
+
+          <div class="options-list" id="optionsList"></div>
+
+          <div class="quiz-nav-footer">
+            <button type="button" class="btn btn-outline" id="btnPrevQ">
+              ← Câu trước
+            </button>
+            <button type="button" class="btn btn-primary" id="btnNextQ">
+              Câu tiếp theo →
+            </button>
+          </div>
+          <div class="shortcut-hint">
+            Mẹo phím tắt: Nhấn <strong>A, B, C, D</strong> (hoặc 1–4) để chọn đáp án • Mũi tên <strong>← / →</strong> để chuyển câu.
+          </div>
+        </div>
+
+        <!-- Bảng điều hướng 40 câu -->
+        <aside class="nav-grid-card">
+          <div class="nav-grid-title">Bảng câu hỏi (1 – 40)</div>
+          <div class="nav-legend">
+            <span><i class="dot dot-current"></i> Đang xem</span>
+            <span><i class="dot dot-done"></i> Đã chọn</span>
+            <span><i class="dot dot-empty"></i> Chưa làm</span>
+          </div>
+          <div class="question-grid" id="questionNavGrid"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 3: KẾT QUẢ & CHỮA BÀI ==================== -->
+    <section id="viewResult" class="view">
+      <div class="result-summary-card">
+        <div class="result-header">
+          <div>
+            <div class="result-subtitle" id="resExamTitle">KẾT QUẢ BÀI LÀM • ĐỀ SỐ 1</div>
+            <div class="result-score-row">
+              <span class="result-score" id="resScore">8.50</span>
+              <span class="result-max">/ 10 điểm</span>
+              <span class="record-badge" id="resNewRecord" style="display:none">🏆 Kỷ lục mới!</span>
+            </div>
+            <p class="result-note" id="resBestNote">Điểm cao nhất của đề này: 8.50 / 10</p>
+          </div>
+
+          <div class="result-stats-boxes">
+            <div class="r-box r-box-green">
+              <div class="r-box-num" id="resCorrectNum">34</div>
+              <div class="r-box-lbl">Câu đúng</div>
+            </div>
+            <div class="r-box r-box-red">
+              <div class="r-box-num" id="resWrongNum">6</div>
+              <div class="r-box-lbl">Câu sai</div>
+            </div>
+            <div class="r-box r-box-gray">
+              <div class="r-box-num" id="resSkipNum">0</div>
+              <div class="r-box-lbl">Chưa làm</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-outline" id="btnBackHomeFromResult">
+            ← Về danh sách 8 đề
+          </button>
+          <button type="button" class="btn btn-primary" id="btnRetryExam">
+            ↻ Làm lại đề này
+          </button>
+        </div>
+      </div>
+
+      <!-- Thanh lọc câu hỏi chữa bài -->
+      <div class="review-filter-bar">
+        <div class="review-title">Chi tiết đáp án toàn bộ 40 câu:</div>
+        <div class="filter-pills">
+          <button type="button" class="filter-btn active" data-filter="all">Tất cả (40)</button>
+          <button type="button" class="filter-btn" data-filter="correct">Câu đúng (<span id="fCorrectCnt">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="wrong">Câu sai (<span id="fWrongCnt">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="unanswered">Chưa làm (<span id="fSkipCnt">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </main>
+
+  <!-- Modal hướng dẫn kích hoạt Firebase khi bấm nút Cloud trên giao diện -->
+  <div class="modal-backdrop" id="cloudModal" style="display:none">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Đồng bộ tiến độ qua tài khoản Google (Firebase)</h3>
+        <button type="button" class="modal-close" id="btnCloseCloudModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>Hiện tại tệp <code>firebase-config.js</code> chưa điền khóa kết nối dự án Firebase nên ứng dụng đang lưu tiến độ tự động trên trình duyệt máy này.</p>
+        <ol class="guide-steps">
+          <li>Truy cập <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase Console</a> và chọn hoặc tạo dự án.</li>
+          <li>Bật <strong>Authentication → Google</strong> và thêm tên miền <code>*.github.io</code> vào mục <em>Authorized domains</em>.</li>
+          <li>Bật <strong>Firestore Database</strong> với collection <code>nvnt_xnk_users</code> để lưu điểm cao nhất của từng người dùng.</li>
+          <li>Dán thông số <code>FIREBASE_CONFIG</code> vào tệp <code>firebase-config.js</code> và đẩy lên GitHub.</li>
+        </ol>
+        <p class="modal-tip">Xem hướng dẫn chi tiết từng bước trong tệp <code>README.md</code> đi kèm thư mục mã nguồn.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    Hệ thống Trắc nghiệm Nghiệp vụ Ngoại thương &amp; Xuất nhập khẩu (Mã HP: 0164124329) • 8 Bộ Đề Cố Định
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="firebase-config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
